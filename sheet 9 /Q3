@@ -1,0 +1,57 @@
+public class Empoloyee2 {
+          protected String name ; 
+      
+      protected double salary   ; 
+       
+      public Empoloyee2 (String name , double salary  ) {
+      
+          this.name = name ; 
+          
+          this.salary  = salary  ; 
+      }
+          protected void displayinfo() {
+          
+              System.out.println("name : " + name  ); 
+              System.out.println("salary  : " + salary  );
+          }
+           
+          }
+          public class Manager extends Empoloyee2 {  
+
+private  final String department ;
+
+    public Manager(String name, double salary , String department) {
+        super(name, salary);
+        this.department = department ;
+    }
+
+
+
+    @Override
+    protected void displayinfo() {
+        super.displayinfo(); 
+        System.out.println("Manger Name " + name ); 
+        System.out.println("Manger salary " + salary );  
+        System.out.println("Manger department " + department);
+    }
+    public String getdepartment () { 
+    
+        return department ;
+    
+    
+    }
+    
+}
+    public static void main(String[] args) {
+        
+         Empoloyee2 em = new Manager ( "ka3bila " , 15000 , " IT" );
+          
+   em.displayinfo();
+   if ( em instanceof Manager) { 
+   
+   Manager m = (Manager)em;
+       System.out.println("department : "+m.getdepartment());
+   }
+          
+  }
+  }
