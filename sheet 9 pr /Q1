@@ -1,0 +1,48 @@
+
+
+class Vehicle {
+    String brand;
+
+    
+    public Vehicle(String brand) {
+        this.brand = brand;
+    }
+
+  
+    public String getSpecs() {
+        return "Brand: " + brand;
+    }
+}
+
+
+class Car extends Vehicle {
+    int numDoors;
+
+    public Car(String brand, int numDoors) {
+        super(brand);
+        this.numDoors = numDoors;
+    }
+
+ 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+
+        if (!(o instanceof Car)) {
+            return false;
+        }
+
+        Car other = (Car) o;
+
+        return this.brand.equals(other.brand)
+                && this.numDoors == other.numDoors;
+    }
+
+    @Override
+    public String getSpecs() {
+        return super.getSpecs()
+                + ", Doors: " + numDoors;
+    }
+}
