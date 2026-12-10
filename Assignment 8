@@ -1,0 +1,168 @@
+
+class Employee {
+    private int employeeId;
+    private String name;
+    private double basicSalary;
+
+    public Employee(int employeeId, String name, double basicSalary) {
+        this.employeeId = employeeId;
+        this.name = name;
+        this.basicSalary = basicSalary;
+    }
+
+    public int getEmployeeId() {
+        return employeeId;
+    }
+
+    public void setEmployeeId(int employeeId) {
+        this.employeeId = employeeId;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public double getBasicSalary() {
+        return basicSalary;
+    }
+
+    public void setBasicSalary(double basicSalary) {
+        this.basicSalary = basicSalary;
+    }
+
+    public double calculateSalary() {
+        return basicSalary;
+    }
+
+    public double calculateSalary(double bonus) {
+        return basicSalary + bonus;
+    }
+
+    public void displayInfo() {
+        System.out.println("ID: " + employeeId);
+        System.out.println("Name: " + name);
+        System.out.println("Basic Salary: " + basicSalary);
+    }
+
+    @Override
+    public String toString() {
+        return "ID: " + employeeId +
+               ", Name: " + name +
+               ", Basic Salary: " + basicSalary;
+    }
+}
+
+class Lecturer extends Employee {
+    private String specialization;
+    private int numberOfCourses;
+
+    public Lecturer(int employeeId, String name, double basicSalary,
+                    String specialization, int numberOfCourses) {
+        super(employeeId, name, basicSalary);
+        this.specialization = specialization;
+        this.numberOfCourses = numberOfCourses;
+    }
+
+    @Override
+    public double calculateSalary() {
+        return getBasicSalary() + numberOfCourses * 1000;
+    }
+
+    @Override
+    public void displayInfo() {
+        super.displayInfo();
+        System.out.println("Specialization: " + specialization);
+        System.out.println("Number of Courses: " + numberOfCourses);
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() +
+               ", Specialization: " + specialization +
+               ", Number of Courses: " + numberOfCourses;
+    }
+}
+
+class AdministrativeEmployee extends Employee {
+    private String department;
+    private int workingHours;
+
+    public AdministrativeEmployee(int employeeId, String name,
+                                  double basicSalary, String department,
+                                  int workingHours) {
+        super(employeeId, name, basicSalary);
+        this.department = department;
+        this.workingHours = workingHours;
+    }
+
+    @Override
+    public double calculateSalary() {
+        return getBasicSalary() + workingHours * 50;
+    }
+
+    @Override
+    public void displayInfo() {
+        super.displayInfo();
+        System.out.println("Department: " + department);
+        System.out.println("Working Hours: " + workingHours);
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() +
+               ", Department: " + department +
+               ", Working Hours: " + workingHours;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Lecturer l1 = new Lecturer(
+            101, "Ahmed", 10000, "Computer Science", 3
+        );
+
+        AdministrativeEmployee a1 =
+            new AdministrativeEmployee(
+                102, "Mohamed", 8000, "HR", 160
+            );
+
+        l1.displayInfo();
+
+        System.out.println();
+
+        a1.displayInfo();
+
+        System.out.println();
+
+        System.out.println("Lecturer Salary: " +
+                           l1.calculateSalary());
+
+        System.out.println("Administrative Salary: " +
+                           a1.calculateSalary());
+
+        System.out.println();
+
+        System.out.println("Lecturer With Bonus: " +
+                           l1.calculateSalary(2000));
+
+        System.out.println("Administrative With Bonus: " +
+                           a1.calculateSalary(1000));
+
+        System.out.println();
+
+        System.out.println(l1);
+        System.out.println(a1);
+
+        Employee e1 = new Lecturer(
+            103, "Ali", 12000, "IT", 2
+        );
+
+        System.out.println("Polymorphism Salary: " +
+                           e1.calculateSalary());
+    }
+}
